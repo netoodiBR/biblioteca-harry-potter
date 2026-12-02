@@ -1,0 +1,33 @@
+ion-toolbar {
+  --background: #292038;
+  --color: #fff8e7;
+  --min-height: 62px;
+}
+ion-title { font-weight: 600; }
+ion-content { --background: #f5f1ea; --color: #292038; }
+.biblioteca { max-width: 1000px; margin: 0 auto; padding: 24px 16px 40px; }
+.introducao { padding: 24px; background: #eae3f0; border: 1px solid #ddd3e7; border-radius: 16px; }
+.sobretitulo { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #694b80; }
+h1 { font-family: Georgia, serif; font-size: clamp(26px, 5vw, 38px); margin: 0 0 12px; line-height: 1.15; }
+.introducao p:not(.sobretitulo) { line-height: 1.5; margin: 0 0 18px; color: #4c4057; max-width: 560px; }
+ion-button { --border-radius: 9px; --background: #604377; --background-hover: #4c3460; --color: #fff; margin: 0; min-height: 46px; text-transform: none; font-weight: 600; }
+.conteudo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; margin-top: 26px; align-items: start; }
+h2 { font-size: 19px; font-weight: 700; margin: 0 0 12px; }
+ion-list { background: #fff; border: 1px solid #e5dfe9; border-radius: 12px; overflow: hidden; padding: 0; }
+ion-item { --background: #fff; --color: #292038; --border-color: #e9e3ee; --padding-start: 16px; --inner-padding-end: 14px; --min-height: 70px; }
+ion-item.selecionado { --background: #eee5f4; }
+ion-label h3 { color: #292038; font-size: 15px; font-weight: 600; line-height: 1.4; }
+ion-label p { color: #63586d; font-size: 14px; margin-top: 4px; }
+.estado { display: flex; gap: 12px; align-items: center; margin: 18px 0; padding: 16px; border-radius: 10px; background: #fff; color: #4c4057; line-height: 1.5; }
+ion-spinner { color: #604377; flex-shrink: 0; }
+.erro { display: block; background: #fff0ef; color: #8b2727; border: 1px solid #edc5c3; }
+.erro p { margin: 0; }
+.erro p + p { margin-top: 6px; }
+.instrucao { padding: 22px; border: 1px dashed #bcaec9; border-radius: 12px; color: #63586d; line-height: 1.5; margin: 31px 0 0; text-align: center; }
+.detalhes { min-width: 0; scroll-margin-top: 12px; }
+@media (max-width: 700px) {
+  .conteudo { grid-template-columns: 1fr; gap: 20px; }
+  .introducao { padding: 20px; }
+  ion-button { width: 100%; }
+  .instrucao { margin-top: 0; }
+}

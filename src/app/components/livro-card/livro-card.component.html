@@ -1,0 +1,9 @@
+<ion-card>
+  <div class="capa">
+    <img [src]="livro.cover" [alt]="'Capa do livro ' + livro.title">
+  </div>
+  <ion-card-header>
+    <ion-card-title>{{ livro.title }}</ion-card-title>
+    <ion-card-subtitle>Ano de publicação: {{ extrairAno(livro.releaseDate) }}</ion-card-subtitle>
+  </ion-card-header>
+</ion-card>

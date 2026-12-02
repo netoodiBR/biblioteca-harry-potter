@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Biblioteca Harry Potter</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="biblioteca">
+    <section class="introducao">
+      <p class="sobretitulo">Biblioteca digital</p>
+      <h1>O mundo dos livros</h1>
+      <p>Explore os livros da saga Harry Potter e conheça suas capas e anos de publicação.</p>
+      <ion-button (click)="buscarLivros()" [disabled]="carregando">
+        Buscar Livros
+      </ion-button>
+    </section>
+
+    <div class="estado" *ngIf="carregando" role="status">
+      <ion-spinner name="crescent"></ion-spinner>
+      <span>Buscando livros...</span>
+    </div>
+
+    <div class="estado erro" *ngIf="erro" role="alert">
+      <p>{{ erro }}</p>
+      <p>Clique em “Buscar Livros” para tentar novamente.</p>
+    </div>
+
+    <p class="estado" *ngIf="buscaRealizada && livros.length === 0">
+      Nenhum livro foi encontrado.
+    </p>
+
+    <div class="conteudo" *ngIf="livros.length > 0">
+      <section aria-labelledby="lista-titulo">
+        <h2 id="lista-titulo">Livros da saga</h2>
+        <ion-list lines="full">
+          <ion-item *ngFor="let livro of livros"
+            [button]="true" [detail]="true"
+            [class.selecionado]="livroSelecionado === livro"
+            (click)="selecionarLivro(livro)">
+            <ion-label class="ion-text-wrap">
+              <h3>{{ livro.title }}</h3>
+              <p>{{ extrairAno(livro.releaseDate) }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </section>
+
+      <section #detalhes class="detalhes" aria-live="polite">
+        <ng-container *ngIf="livroSelecionado as livro">
+          <h2>Detalhes do livro</h2>
+          <app-livro-card [livro]="livro"></app-livro-card>
+        </ng-container>
+        <p class="instrucao" *ngIf="!livroSelecionado">
+          Selecione um livro da lista para visualizar os detalhes.
+        </p>
+      </section>
+    </div>
+  </main>
+</ion-content>
