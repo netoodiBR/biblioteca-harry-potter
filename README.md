@@ -1,6 +1,6 @@
 # Biblioteca Harry Potter
 
-Aplicação mobile desenvolvida com Ionic e Angular para a atividade de revisão da segunda avaliação de Mobile. A aplicação consulta a PotterAPI e permite visualizar os livros da saga Harry Potter, seus anos de publicação e as capas.
+Aplicação mobile desenvolvida com Ionic e Angular. A aplicação consulta a PotterAPI e permite visualizar os livros da saga Harry Potter, seus anos de publicação e as capas.
 
 ## Tecnologias
 
