@@ -1,0 +1,9 @@
+/node_modules
+/www
+/dist
+/out-tsc
+/.angular
+/.ionic
+/.vscode
+*.log
+.DS_Store
